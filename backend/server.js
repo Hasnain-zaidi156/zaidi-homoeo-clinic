@@ -13,9 +13,22 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // --- Middleware -------------------------------------------------------------
+// CLIENT_ORIGIN can be a single URL or a comma-separated list, e.g.:
+//   CLIENT_ORIGIN=http://localhost:5173,https://your-site.netlify.app
+const allowedOrigins = (process.env.CLIENT_ORIGIN || "")
+  .split(",")
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_ORIGIN || "*",
+    origin: (origin, callback) => {
+      // Allow tools like curl/Postman (no origin header) and any listed origin.
+      if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error("Not allowed by CORS: " + origin));
+    },
   })
 );
 app.use(express.json());

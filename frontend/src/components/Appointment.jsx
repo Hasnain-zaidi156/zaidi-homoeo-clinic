@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../lib/api.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import clinic from "../data/clinic.js";
 import { waLink, telLink } from "../lib/links.js";
@@ -35,7 +35,7 @@ export default function Appointment() {
     }
     setStatus("sending");
     try {
-      await axios.post("/api/appointments", {
+      await api.post("/api/appointments", {
         ...form,
         service: form.service || generalLabel,
       });

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import axios from "axios";
+import api from "../lib/api.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import clinic from "../data/clinic.js";
 import { IconStar } from "../components/Icons.jsx";
@@ -47,7 +47,7 @@ export default function Admin() {
       setLoading(true);
       try {
         const q = status && status !== "all" ? `?status=${status}` : "";
-        const res = await axios.get(`/api/appointments${q}`, {
+        const res = await api.get(`/api/appointments${q}`, {
           headers: { "x-admin-password": password },
         });
         setAppts(res.data.appointments || []);
@@ -70,7 +70,7 @@ export default function Admin() {
     async (password = pw) => {
       setReviewsLoading(true);
       try {
-        const res = await axios.get("/api/reviews", {
+        const res = await api.get("/api/reviews", {
           headers: { "x-admin-password": password },
         });
         setReviews(res.data.reviews || []);
@@ -108,7 +108,7 @@ export default function Admin() {
     e.preventDefault();
     setLoginError("");
     try {
-      await axios.post("/api/admin/login", { password: pw });
+      await api.post("/api/admin/login", { password: pw });
       localStorage.setItem(PW_KEY, pw);
       await load(pw, filter);
     } catch (err) {
@@ -127,7 +127,7 @@ export default function Admin() {
 
   const setStatus = async (id, status) => {
     try {
-      await axios.patch(`/api/appointments/${id}`, { status }, authHeader());
+      await api.patch(`/api/appointments/${id}`, { status }, authHeader());
       setAppts((list) =>
         list.map((a) => (a._id === id ? { ...a, status } : a))
       );
@@ -143,7 +143,7 @@ export default function Admin() {
   const remove = async (id) => {
     if (!window.confirm(t("admin.confirmDelete"))) return;
     try {
-      await axios.delete(`/api/appointments/${id}`, authHeader());
+      await api.delete(`/api/appointments/${id}`, authHeader());
       setAppts((list) => list.filter((a) => a._id !== id));
     } catch (err) {
       alert(t("admin.loginError"));
@@ -153,7 +153,7 @@ export default function Admin() {
   const removeReview = async (id) => {
     if (!window.confirm(t("admin.confirmDeleteReview"))) return;
     try {
-      await axios.delete(`/api/reviews/${id}`, authHeader());
+      await api.delete(`/api/reviews/${id}`, authHeader());
       setReviews((list) => {
         const next = list.filter((r) => r._id !== id);
         const avg =

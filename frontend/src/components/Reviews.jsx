@@ -1,5 +1,5 @@
 import { useState } from "react";
-import axios from "axios";
+import api from "../lib/api.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { IconCheck, IconStar } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
@@ -31,7 +31,7 @@ export default function Reviews() {
     }
     setStatus("sending");
     try {
-      await axios.post("/api/reviews", { name, rating, comment });
+      await api.post("/api/reviews", { name, rating, comment });
       setStatus("done");
       setName("");
       setRating(0);
