@@ -28,7 +28,7 @@ export default function Gallery() {
   if (!hasClinicPhotos && !hasCerts) return null; // nothing to show yet
 
   return (
-    <section id="gallery" className="section section-alt">
+    <section id="gallery" className="section section-dark">
       <div className="container">
         <div className="section-head center">
           <span className="eyebrow">{t("gallery.eyebrow")}</span>

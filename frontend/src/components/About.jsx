@@ -7,7 +7,7 @@ export default function About() {
   const points = t("about.points"); // array
 
   return (
-    <section id="about" className="section">
+    <section id="about" className="section section-ivory">
       <div className="container about-grid">
         <Reveal className="about-card">
           {clinic.doctorPhoto && (

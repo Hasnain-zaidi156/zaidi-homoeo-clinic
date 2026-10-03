@@ -4,6 +4,7 @@ import { useLang } from "../i18n/LanguageContext.jsx";
 import clinic from "../data/clinic.js";
 import { waLink, telLink } from "../lib/links.js";
 import { IconCheck, IconWhatsapp, IconPhone } from "./Icons.jsx";
+import Loader from "./Loader.jsx";
 
 const EMPTY = {
   name: "",
@@ -61,7 +62,8 @@ export default function Appointment() {
     .join("\n");
 
   return (
-    <section id="appointment" className="section section-alt">
+    <section id="appointment" className="section section-dark">
+      {status === "sending" && <Loader />}
       <div className="container appt-grid">
         <div className="appt-aside">
           <span className="eyebrow">{t("appt.eyebrow")}</span>

@@ -11,7 +11,7 @@ export default function FAQ() {
   const toggle = (i) => setOpenIndex((cur) => (cur === i ? -1 : i));
 
   return (
-    <section id="faq" className="section section-alt">
+    <section id="faq" className="section">
       <div className="container">
         <div className="section-head center">
           <span className="eyebrow">{t("faq.eyebrow")}</span>

@@ -6,7 +6,7 @@ export default function WhyChoose() {
   const items = t("why.items"); // array of { t, d }
 
   return (
-    <section className="section">
+    <section className="section section-amber">
       <div className="container">
         <div className="section-head center">
           <span className="eyebrow">{t("why.eyebrow")}</span>

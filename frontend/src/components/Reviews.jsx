@@ -3,6 +3,7 @@ import api from "../lib/api.js";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import { IconCheck, IconStar } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
+import Loader from "./Loader.jsx";
 
 const STARS = [1, 2, 3, 4, 5];
 
@@ -43,7 +44,8 @@ export default function Reviews() {
   };
 
   return (
-    <section id="reviews" className="section">
+    <section id="reviews" className="section section-blush">
+      {status === "sending" && <Loader />}
       <div className="container">
         <div className="section-head center">
           <span className="eyebrow">{t("reviews.eyebrow")}</span>

@@ -6,6 +6,17 @@ const translations = {
     dir: "ltr",
     langName: "اردو", // label shown on the toggle to switch TO Urdu
 
+    // Shown in the full-screen loader while a form is submitting. The backend
+    // can take up to ~50s to wake up on a cold start, so these rotate to
+    // reassure the patient that nothing is stuck.
+    loader: {
+      messages: [
+        "Connecting to the clinic…",
+        "Almost there…",
+        "Just a little longer, thank you for your patience…",
+      ],
+    },
+
     nav: {
       home: "Home",
       about: "About",
@@ -195,6 +206,14 @@ const translations = {
   ur: {
     dir: "rtl",
     langName: "English", // label shown on the toggle to switch TO English
+
+    loader: {
+      messages: [
+        "کلینک سے رابطہ کیا جا رہا ہے…",
+        "بس تھوڑی دیر مزید…",
+        "انتظار کا شکریہ، تقریباً مکمل ہو گیا…",
+      ],
+    },
 
     nav: {
       home: "ہوم",

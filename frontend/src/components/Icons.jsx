@@ -104,22 +104,25 @@ export const serviceIcons = {
   ),
   digestive: (p) => (
     <svg {...base} {...p}>
-      <path d="M8 3v4a4 4 0 0 0 4 4 3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H9" />
-      <path d="M8 7h4" />
+      <path d="M9 3v3.2c0 1.5-2 3-2 6C7 17.5 10.3 21 14.6 21c3.6 0 5.6-2.6 5.6-5.4 0-2.2-1.6-3.5-3.2-3.9-2-.5-3.5-1.2-4-3C12.8 7.2 13 5 13 3" fill="currentColor" fillOpacity=".14" />
+      <circle cx="12" cy="15.5" r=".8" fill="currentColor" />
+      <circle cx="15.3" cy="17.3" r=".6" fill="currentColor" />
+      <circle cx="10.6" cy="12.6" r=".5" fill="currentColor" />
     </svg>
   ),
   joints: (p) => (
     <svg {...base} {...p}>
-      <path d="M6 4c2 1 3 3 3 5s-1 3-1 4 1 2 1 4-1 3-3 3" />
-      <path d="M18 4c-2 1-3 3-3 5s1 3 1 4-1 2-1 4 1 3 3 3" />
-      <circle cx="12" cy="12" r="1.4" />
+      <path d="M8.5 3v5.2a3 3 0 0 0 6 0V3" />
+      <path d="M8.5 21v-5.2a3 3 0 0 1 6 0V21" />
+      <circle cx="11.5" cy="12" r="1.3" fill="currentColor" fillOpacity=".3" />
+      <path d="m18 8 2.6-1.4M18.6 12h3M18 16l2.6 1.4" />
     </svg>
   ),
   respiratory: (p) => (
     <svg {...base} {...p}>
-      <path d="M12 3v6" />
-      <path d="M12 9c-1 3-4 3-4 6a4 4 0 0 0 8 0c0-3-3-3-4-6Z" />
-      <path d="M6 21c0-3 2-4 2-6M18 21c0-3-2-4-2-6" />
+      <path d="M12 3v8M12 11l-2.2 2.6M12 11l2.2 2.6" />
+      <path d="M10 8.6c-3.2.6-5.7 5.2-6 9.4-.1 2 1 3 2.7 3 1.8 0 3.3-1 3.3-3Z" fill="currentColor" fillOpacity=".14" />
+      <path d="M14 8.6c3.2.6 5.7 5.2 6 9.4.1 2-1 3-2.7 3-1.8 0-3.3-1-3.3-3Z" fill="currentColor" fillOpacity=".14" />
     </svg>
   ),
   migraine: (p) => (
@@ -147,45 +150,52 @@ export const serviceIcons = {
   /* --- Condition icons for Zaidi Homoeo Clinic (from the card) ------------- */
   stone: (p) => (
     <svg {...base} {...p}>
-      <path d="M5 14.5a5 5 0 0 1 4.3-5.4 4.5 4.5 0 0 1 8.4 1.8 3.5 3.5 0 0 1-1 6.8H8.5a3.5 3.5 0 0 1-3.5-3.2Z" />
-      <circle cx="10.5" cy="13" r="1" />
-      <circle cx="14" cy="14.5" r="1" />
+      <path d="M4.5 15.5 7 10l5-1.2 4 3-1 5.7-6 1.3Z" fill="currentColor" fillOpacity=".14" />
+      <path d="m7 10 3 4.2 5 1.8M10 14.2l-.8 3.1M12 8.8l-2 5.4" />
+      <path d="m16.5 4 3.3 1.2.7 3.2-2.8 1.6-2.4-2.2Z" fill="currentColor" fillOpacity=".14" />
     </svg>
   ),
   kidney: (p) => (
     <svg {...base} {...p}>
-      <path d="M9.2 4.5C6.5 4.5 5.5 7.5 5.5 10.5s1 6 3.7 6c1.9 0 2-2.2 2-4.2s0-7.8-2-7.8Z" />
-      <path d="M14.8 4.5c2.7 0 3.7 3 3.7 6s-1 6-3.7 6c-1.9 0-2-2.2-2-4.2s0-7.8 2-7.8Z" />
+      <path d="M15.5 3.8C10.8 2.6 6 6.2 6 12c0 5.5 3.7 9 8.6 8.2 2.9-.5 3.7-3 2.2-4.6-1-1.1-1-2.2.1-3.4 1.9-2 .7-7.4-1.4-8.4Z" fill="currentColor" fillOpacity=".14" />
+      <path d="M14 12.8c-1.4.2-2.4 1.2-2.4 2.6" />
     </svg>
   ),
   liver: (p) => (
     <svg {...base} {...p}>
-      <path d="M3.5 7.5c5.5-2.2 11.5-2.2 17 0-.2 5-3.4 9-8.5 9-4.2 0-7.3-3.2-8.5-6.5Z" />
-      <path d="M13 8.5c.9 1 2 1.2 3.2 1" />
+      <path d="M2.5 9c3-3 9-4.5 14-3.5 3 .6 5 2.5 5 5 0 4-4 7.5-9 7.5-3 0-5-1.5-6.5-3.5C4.5 13.5 3 11.5 2.5 9Z" fill="currentColor" fillOpacity=".14" />
+      <path d="M12.5 5.8 11 11.5" />
+      <path d="M15.2 14.2c-1.2.6-1.2 2.4 0 3s2.4-.2 2.2-1.4" />
     </svg>
   ),
   intestine: (p) => (
     <svg {...base} {...p}>
-      <path d="M7 4v6.5a2.5 2.5 0 0 0 5 0 2 2 0 0 1 4 0V20" />
-      <path d="M7 4h4" />
-      <path d="M16 20h3" />
+      <path d="M18.5 20.5v-7M5.5 20.5V8A4 4 0 0 1 9.5 4h5A4 4 0 0 1 18.5 8v5.5" />
+      <path d="M9.4 8.6c1.6 1.2 3.6 1.2 5.2 0M9.4 12c1.6 1.2 3.6 1.2 5.2 0M9.4 15.4c1.6 1.2 3.6 1.2 5.2 0" />
+      <circle cx="18.5" cy="20.5" r="1.2" fill="currentColor" fillOpacity=".3" />
     </svg>
   ),
   spine: (p) => (
     <svg {...base} {...p}>
-      <path d="M12 3c1.2 0 2 .9 2 2s-.8 2-2 2-2-.9-2-2M12 7c1.2 0 2 .9 2 2s-.8 2-2 2-2-.9-2-2M12 11c1.2 0 2 .9 2 2s-.8 2-2 2-2-.9-2-2M12 15c1.2 0 2 .9 2 2s-.8 2-2 2-2-.9-2-2" />
+      <rect x="9" y="2.8" width="6" height="2.8" rx="1.2" fill="currentColor" fillOpacity=".14" />
+      <rect x="9" y="7" width="6" height="2.8" rx="1.2" fill="currentColor" fillOpacity=".14" />
+      <rect x="9" y="11.2" width="6" height="2.8" rx="1.2" fill="currentColor" fillOpacity=".14" />
+      <rect x="9" y="15.4" width="6" height="2.8" rx="1.2" fill="currentColor" fillOpacity=".14" />
+      <path d="M12 18.2V21M18.2 6c1.8 2.8 1.8 6.2 0 9.4M5.8 6c-1.8 2.8-1.8 6.2 0 9.4" />
     </svg>
   ),
   brain: (p) => (
     <svg {...base} {...p}>
-      <path d="M8.5 4.5A3 3 0 0 0 5.5 8 2.8 2.8 0 0 0 4.5 13a2.8 2.8 0 0 0 3 3.8A2.8 2.8 0 0 0 12 18a2.8 2.8 0 0 0 4.5-1.2 2.8 2.8 0 0 0 3-3.8A2.8 2.8 0 0 0 18.5 8 3 3 0 0 0 15.5 4.5 2.8 2.8 0 0 0 12 5.5a2.8 2.8 0 0 0-3.5-1Z" />
-      <path d="M12 5.5V18" />
+      <path d="M8.5 4.5A3 3 0 0 0 5.5 8 2.8 2.8 0 0 0 4.5 13a2.8 2.8 0 0 0 3 3.8A2.8 2.8 0 0 0 12 18a2.8 2.8 0 0 0 4.5-1.2 2.8 2.8 0 0 0 3-3.8A2.8 2.8 0 0 0 18.5 8 3 3 0 0 0 15.5 4.5 2.8 2.8 0 0 0 12 5.5a2.8 2.8 0 0 0-3.5-1Z" fill="currentColor" fillOpacity=".14" />
+      <path d="m13.2 7-3 5h3.8l-3 5" />
     </svg>
   ),
   shield: (p) => (
     <svg {...base} {...p}>
-      <path d="M12 3l7 3v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3Z" />
-      <path d="M12 9v5M9.5 11.5h5" />
+      <circle cx="8.2" cy="8.2" r="3.2" fill="currentColor" fillOpacity=".14" />
+      <path d="M8.2 11.4v7.4M5.4 15.6h5.6" />
+      <circle cx="15.6" cy="15.4" r="3.2" fill="currentColor" fillOpacity=".14" />
+      <path d="m17.9 13.1 3.1-3.1M17.4 10H21v3.6" />
     </svg>
   ),
 };

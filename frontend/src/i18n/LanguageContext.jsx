@@ -6,13 +6,8 @@ const LanguageContext = createContext(null);
 const STORAGE_KEY = "zhc_lang";
 
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState(() => {
-    if (typeof window !== "undefined") {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "en" || saved === "ur") return saved;
-    }
-    return "en";
-  });
+  // Always open in English; the toggle switches to Urdu and back.
+  const [lang, setLang] = useState("en");
 
   const dir = translations[lang].dir;
 
