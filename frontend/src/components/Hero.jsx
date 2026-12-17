@@ -71,12 +71,15 @@ export default function Hero() {
                     src={src}
                     alt={`${pick(clinic.name)} ${i + 1}`}
                     className={i === active ? "is-active" : ""}
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchPriority={i === 0 ? "high" : "auto"}
+                    decoding="async"
                     onError={(e) => { if (e.currentTarget.dataset.fallbackApplied) return; e.currentTarget.dataset.fallbackApplied = "1"; e.currentTarget.src = FALLBACK_IMG; }}
                   />
                 ))}
               </div>
             ) : (
-              <img src={clinic.logo} alt={pick(clinic.name)} onError={(e) => { if (e.currentTarget.dataset.fallbackApplied) return; e.currentTarget.dataset.fallbackApplied = "1"; e.currentTarget.src = FALLBACK_IMG; }} />
+              <img src={clinic.logo} alt={pick(clinic.name)} loading="eager" fetchPriority="high" decoding="async" onError={(e) => { if (e.currentTarget.dataset.fallbackApplied) return; e.currentTarget.dataset.fallbackApplied = "1"; e.currentTarget.src = FALLBACK_IMG; }} />
             )}
           </div>
         </div>
@@ -84,5 +87,6 @@ export default function Hero() {
     </section>
   );
 }
+
 
 

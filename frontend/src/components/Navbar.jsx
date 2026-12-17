@@ -21,7 +21,7 @@ export default function Navbar() {
     <header className="nav">
       <div className="container nav-inner">
         <a href="#home" className="nav-logo" onClick={() => setOpen(false)}>
-          <img src={clinic.logo} alt={pick(clinic.name)} onError={(e)=>{if(e.currentTarget.dataset.fallbackApplied)return; e.currentTarget.dataset.fallbackApplied="1"; e.currentTarget.src="/images/placeholder.svg";}} />
+          <img src={clinic.logo} alt={pick(clinic.name)} width="46" height="46" decoding="async" onError={(e)=>{if(e.currentTarget.dataset.fallbackApplied)return; e.currentTarget.dataset.fallbackApplied="1"; e.currentTarget.src="/images/placeholder.svg";}} />
           <span>
             <span className="n-name">{pick(clinic.name)}</span>
             <span className="n-sub">{pick(kicker)}</span>
@@ -81,4 +81,5 @@ export default function Navbar() {
     </header>
   );
 }
+
 

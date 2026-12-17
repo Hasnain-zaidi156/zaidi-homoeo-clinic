@@ -62,7 +62,7 @@ export default function Gallery() {
                   }
                   aria-label={t("gallery.clinicPhotoAlt")}
                 >
-                  <img src={src} alt={t("gallery.clinicPhotoAlt")} loading="lazy" onError={handleImgError} />
+                  <img src={src} alt={t("gallery.clinicPhotoAlt")} loading="lazy" decoding="async" onError={handleImgError} />
                   <span className="gallery-zoom-hint">{t("gallery.zoomHint")}</span>
                 </button>
               </Reveal>
@@ -86,6 +86,7 @@ export default function Gallery() {
                       src={c.image}
                       alt={pick(c.caption) || t("gallery.certAlt")}
                       loading="lazy"
+                      decoding="async"
                       onError={handleImgError}
                     />
                     <span className="gallery-zoom-hint">{t("gallery.zoomHint")}</span>
@@ -124,4 +125,5 @@ export default function Gallery() {
     </section>
   );
 }
+
 

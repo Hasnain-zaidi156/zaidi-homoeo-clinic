@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-col">
             <div className="footer-logo">
-              <img src={clinic.logo} alt={pick(clinic.name)} onError={(e)=>{if(e.currentTarget.dataset.fallbackApplied)return; e.currentTarget.dataset.fallbackApplied="1"; e.currentTarget.src="/images/placeholder.svg";}} />
+              <img src={clinic.logo} alt={pick(clinic.name)} width="50" height="50" loading="lazy" decoding="async" onError={(e)=>{if(e.currentTarget.dataset.fallbackApplied)return; e.currentTarget.dataset.fallbackApplied="1"; e.currentTarget.src="/images/placeholder.svg";}} />
               <b>{pick(clinic.name)}</b>
             </div>
             <p>{t("footer.tagline")}</p>
@@ -67,4 +67,5 @@ export default function Footer() {
     </footer>
   );
 }
+
 

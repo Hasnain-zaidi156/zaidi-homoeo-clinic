@@ -35,14 +35,20 @@ const clinic = {
         ur: "ÚˆÚ¾Ú© Ø¨Ø§Ø²Ø§Ø±ØŒ Ø±ÙˆÛÚ‘ÛŒØŒ Ø³Ù†Ø¯Ú¾ØŒ Ù¾Ø§Ú©Ø³ØªØ§Ù†",
     },
 
-    // Opening hours â€” two daily sessions
-    hours: [{
-            day: { en: "Morning", ur: "ØµØ¨Ø­" },
-            time: { en: "10:00 AM â€“ 1:30 PM", ur: "ØµØ¨Ø­ 10:00 â€“ Ø¯ÙˆÙ¾ÛØ± 1:30" },
+    // Opening hours - two daily sessions
+    hours: [
+        {
+            day: { en: "Morning", ur: "صبح" },
+            time: { en: "10:00 AM - 1:30 PM", ur: "صبح 10:00 - دوپہر 1:30" },
         },
         {
-            day: { en: "Evening", ur: "Ø´Ø§Ù…" },
-            time: { en: "5:30 PM â€“ 9:30 PM", ur: "Ø´Ø§Ù… 5:30 â€“ Ø±Ø§Øª 9:30" },
+            day: { en: "Evening", ur: "شام" },
+            time: { en: "5:30 PM - 9:30 PM", ur: "شام 5:30 - رات 9:30" },
+        },
+        {
+            day: { en: "Friday", ur: "جمعہ" },
+            time: { en: "Off", ur: "بند" },
+            off: true,
         },
     ],
 

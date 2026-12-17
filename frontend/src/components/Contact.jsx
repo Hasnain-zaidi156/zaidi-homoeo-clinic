@@ -72,12 +72,17 @@ export default function Contact() {
               <div style={{ flex: 1 }}>
                 <h4>{t("contact.hoursLabel")}</h4>
                 <div className="contact-hours">
-                  {clinic.hours.map((h, i) => (
-                    <div className="row" key={i}>
-                      <span>{pick(h.day)}</span>
-                      <span>{pick(h.time)}</span>
-                    </div>
-                  ))}
+                  {clinic.hours.map((h, i) => {
+                    const isOff =
+                      h.off ||
+                      /(^|\s)(off|closed)(\s|$)/i.test(String(h?.time?.en || ""));
+                    return (
+                      <div className={`row ${isOff ? "is-off" : ""}`} key={i}>
+                        <span>{pick(h.day)}</span>
+                        <span className={isOff ? "hours-off" : ""}>{pick(h.time)}</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>

@@ -1,4 +1,4 @@
-import { useLang } from "../i18n/LanguageContext.jsx";
+﻿import { useLang } from "../i18n/LanguageContext.jsx";
 import { useState } from "react";
 import clinic from "../data/clinic.js";
 import Reveal from "./Reveal.jsx";
@@ -26,7 +26,7 @@ export default function About() {
               className="ac-photo"
               src={clinic.doctorPhoto}
               alt={pick(clinic.doctor)}
-              loading="lazy"
+              loading="lazy" decoding="async"
               onError={handleImgError}
             />
           )}
@@ -89,3 +89,4 @@ export default function About() {
     </section>
   );
 }
+
