@@ -1,7 +1,9 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import clinic from "../data/clinic.js";
 import Reveal from "./Reveal.jsx";
+
+const FALLBACK_IMG = "/images/placeholder.svg";
 
 // Clinic photo + doctor's certificates, shown large, with a click-to-zoom
 // lightbox. Section auto-hides if nothing has been added in clinic.js yet.
@@ -24,6 +26,12 @@ export default function Gallery() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [lightbox]);
+
+  const handleImgError = (e) => {
+    if (e.currentTarget.dataset.fallbackApplied) return;
+    e.currentTarget.dataset.fallbackApplied = "1";
+    e.currentTarget.src = FALLBACK_IMG;
+  };
 
   if (!hasClinicPhotos && !hasCerts) return null; // nothing to show yet
 
@@ -54,7 +62,7 @@ export default function Gallery() {
                   }
                   aria-label={t("gallery.clinicPhotoAlt")}
                 >
-                  <img src={src} alt={t("gallery.clinicPhotoAlt")} loading="lazy" />
+                  <img src={src} alt={t("gallery.clinicPhotoAlt")} loading="lazy" onError={handleImgError} />
                   <span className="gallery-zoom-hint">{t("gallery.zoomHint")}</span>
                 </button>
               </Reveal>
@@ -78,6 +86,7 @@ export default function Gallery() {
                       src={c.image}
                       alt={pick(c.caption) || t("gallery.certAlt")}
                       loading="lazy"
+                      onError={handleImgError}
                     />
                     <span className="gallery-zoom-hint">{t("gallery.zoomHint")}</span>
                   </button>
@@ -97,12 +106,13 @@ export default function Gallery() {
             aria-label={t("gallery.close")}
             onClick={() => setLightbox(null)}
           >
-            ✕
+            âœ•
           </button>
           <img
             src={lightbox.src}
             alt={lightbox.caption || ""}
             onClick={(e) => e.stopPropagation()}
+            onError={handleImgError}
           />
           {lightbox.caption && (
             <div className="lightbox-caption" onClick={(e) => e.stopPropagation()}>
@@ -114,3 +124,4 @@ export default function Gallery() {
     </section>
   );
 }
+

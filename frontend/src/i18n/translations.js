@@ -47,6 +47,8 @@ const translations = {
         "Natural medicines with no harsh side effects",
       ],
       cta: "Book a consultation",
+      showMore: "See more",
+      showLess: "See less",
       regLabel: "Reg. #",
       shccLabel: "SHCC No.",
     },
@@ -67,6 +69,14 @@ const translations = {
         { t: "Root-cause approach", d: "We aim for lasting relief, not just short-term symptom cover." },
         { t: "Easy follow-up", d: "Reach us by phone or WhatsApp between visits whenever you need." },
       ],
+    },
+
+    products: {
+      eyebrow: "Our Products",
+      title: "DXN & Clinic Medicines",
+      sub: "Authentic DXN Ganoderma products and clinic range medicines — available for delivery across Pakistan.",
+      dxnTitle: "DXN Range",
+      clinicTitle: "Clinic Range",
     },
 
     gallery: {
@@ -245,6 +255,8 @@ const translations = {
         "بغیر سخت مضر اثرات کی قدرتی ادویات",
       ],
       cta: "مشورے کے لیے وقت لیں",
+      showMore: "مزید دیکھیں",
+      showLess: "کم dikhayein",
       regLabel: "رجسٹریشن نمبر:",
       shccLabel: "ایس ایچ سی سی نمبر:",
     },
@@ -265,6 +277,14 @@ const translations = {
         { t: "جڑ سے علاج", d: "ہمارا مقصد وقتی نہیں بلکہ پائیدار افاقہ ہے۔" },
         { t: "آسان فالو اپ", d: "ملاقاتوں کے درمیان فون یا واٹس ایپ پر ہم سے رابطہ کریں۔" },
       ],
+    },
+
+    products: {
+      eyebrow: "ہمارے مصنوعات",
+      title: "ڈی ایکس این اور کلینک ادویات",
+      sub: "اصل ڈی ایکس این گینوڈرما مصنوعات اور کلینک رینج ادویات — پورے پاکستان میں ڈیلیonski دستیاب۔",
+      dxnTitle: "ڈی ایکس این رینج",
+      clinicTitle: "کلینک رینج",
     },
 
     gallery: {

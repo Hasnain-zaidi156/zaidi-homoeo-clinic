@@ -1,10 +1,21 @@
 import { useLang } from "../i18n/LanguageContext.jsx";
+import { useState } from "react";
 import clinic from "../data/clinic.js";
 import Reveal from "./Reveal.jsx";
+
+const FALLBACK_IMG = "/images/placeholder.svg";
 
 export default function About() {
   const { t, pick } = useLang();
   const points = t("about.points"); // array
+  const [expanded, setExpanded] = useState(false);
+
+  const showPoints = expanded ? points : points.slice(0, Math.ceil(points.length / 2));
+  const handleImgError = (e) => {
+    if (e.currentTarget.dataset.fallbackApplied) return;
+    e.currentTarget.dataset.fallbackApplied = "1";
+    e.currentTarget.src = FALLBACK_IMG;
+  };
 
   return (
     <section id="about" className="section section-ivory">
@@ -16,6 +27,7 @@ export default function About() {
               src={clinic.doctorPhoto}
               alt={pick(clinic.doctor)}
               loading="lazy"
+              onError={handleImgError}
             />
           )}
           <h3>{pick(clinic.doctor)}</h3>
@@ -50,10 +62,20 @@ export default function About() {
 
           <ul className="about-points">
             {Array.isArray(points) &&
-              points.map((pt, i) => (
+              showPoints.map((pt, i) => (
                 <li key={i}>{pt}</li>
               ))}
           </ul>
+
+          {points.length > 2 && (
+            <button
+              className="btn btn-ghost"
+              onClick={() => setExpanded((e) => !e)}
+              style={{ marginTop: "0.8rem", padding: "0.4rem 1rem", fontSize: "0.95rem" }}
+            >
+              {expanded ? t("about.showLess") : t("about.showMore")}
+            </button>
+          )}
 
           <a
             className="btn btn-primary"

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import clinic from "../data/clinic.js";
 import { telLink } from "../lib/links.js";
@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-col">
             <div className="footer-logo">
-              <img src={clinic.logo} alt={pick(clinic.name)} />
+              <img src={clinic.logo} alt={pick(clinic.name)} onError={(e)=>{if(e.currentTarget.dataset.fallbackApplied)return; e.currentTarget.dataset.fallbackApplied="1"; e.currentTarget.src="/images/placeholder.svg";}} />
               <b>{pick(clinic.name)}</b>
             </div>
             <p>{t("footer.tagline")}</p>
@@ -59,7 +59,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <span>
-            © {year} {pick(clinic.name)}. {t("footer.rights")}
+            Â© {year} {pick(clinic.name)}. {t("footer.rights")}
           </span>
           <Link to="/admin">{t("footer.admin")}</Link>
         </div>
@@ -67,3 +67,4 @@ export default function Footer() {
     </footer>
   );
 }
+

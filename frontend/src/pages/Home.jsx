@@ -2,6 +2,7 @@ import Navbar from "../components/Navbar.jsx";
 import Hero from "../components/Hero.jsx";
 import About from "../components/About.jsx";
 import Services from "../components/Services.jsx";
+import Products from "../components/Products.jsx";
 import Gallery from "../components/Gallery.jsx";
 import WhyChoose from "../components/WhyChoose.jsx";
 import FAQ from "../components/FAQ.jsx";
@@ -19,6 +20,7 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
+        <Products />
         <Gallery />
         <WhyChoose />
         <FAQ />

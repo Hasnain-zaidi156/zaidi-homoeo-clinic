@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import clinic from "../data/clinic.js";
 
@@ -11,7 +11,7 @@ const NAV = [
   ["contact", "#contact"],
 ];
 
-const kicker = { en: "Homeopathic Clinic", ur: "ہومیوپیتھک کلینک" };
+const kicker = { en: "Homeopathic Clinic", ur: "ÛÙˆÙ…ÛŒÙˆÙ¾ÛŒØªÚ¾Ú© Ú©Ù„ÛŒÙ†Ú©" };
 
 export default function Navbar() {
   const { t, pick, toggle } = useLang();
@@ -21,7 +21,7 @@ export default function Navbar() {
     <header className="nav">
       <div className="container nav-inner">
         <a href="#home" className="nav-logo" onClick={() => setOpen(false)}>
-          <img src={clinic.logo} alt={pick(clinic.name)} />
+          <img src={clinic.logo} alt={pick(clinic.name)} onError={(e)=>{if(e.currentTarget.dataset.fallbackApplied)return; e.currentTarget.dataset.fallbackApplied="1"; e.currentTarget.src="/images/placeholder.svg";}} />
           <span>
             <span className="n-name">{pick(clinic.name)}</span>
             <span className="n-sub">{pick(kicker)}</span>
@@ -81,3 +81,4 @@ export default function Navbar() {
     </header>
   );
 }
+

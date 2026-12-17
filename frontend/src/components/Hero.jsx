@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useLang } from "../i18n/LanguageContext.jsx";
 import clinic from "../data/clinic.js";
 import { waLink } from "../lib/links.js";
@@ -6,12 +6,11 @@ import { IconWhatsapp } from "./Icons.jsx";
 
 // How long each product photo stays on screen before crossfading to the next.
 const SLIDE_MS = 3500;
+const FALLBACK_IMG = "/images/placeholder.svg";
 
 export default function Hero() {
   const { t, pick } = useLang();
-  const waMsg = `${pick(clinic.name)} — ${
-    pick({ en: "I'd like to book an appointment.", ur: "میں اپائنٹمنٹ لینا چاہتا/چاہتی ہوں۔" })
-  }`;
+  const waMsg = `${pick(clinic.name)} - ${pick({ en: "I'd like to book an appointment.", ur: "Main appointment book karna chahta/chahti hoon." })}`;
 
   const images = Array.isArray(clinic.heroImages) ? clinic.heroImages.filter(Boolean) : [];
   const [active, setActive] = useState(0);
@@ -72,11 +71,12 @@ export default function Hero() {
                     src={src}
                     alt={`${pick(clinic.name)} ${i + 1}`}
                     className={i === active ? "is-active" : ""}
+                    onError={(e) => { if (e.currentTarget.dataset.fallbackApplied) return; e.currentTarget.dataset.fallbackApplied = "1"; e.currentTarget.src = FALLBACK_IMG; }}
                   />
                 ))}
               </div>
             ) : (
-              <img src={clinic.logo} alt={pick(clinic.name)} />
+              <img src={clinic.logo} alt={pick(clinic.name)} onError={(e) => { if (e.currentTarget.dataset.fallbackApplied) return; e.currentTarget.dataset.fallbackApplied = "1"; e.currentTarget.src = FALLBACK_IMG; }} />
             )}
           </div>
         </div>
@@ -84,3 +84,5 @@ export default function Hero() {
     </section>
   );
 }
+
+
