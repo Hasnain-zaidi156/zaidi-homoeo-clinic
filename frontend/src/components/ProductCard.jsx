@@ -4,8 +4,8 @@ const FALLBACK_IMG = "/images/placeholder.svg";
 
 export default function ProductCard({ p, showPrice = true }) {
   const { t, pick } = useLang();
-  const name = pick(p);
-  const desc = p.desc;
+  const name = pick({ en: p.name, ur: p.nameUr }) || p.name || "";
+  const desc = pick({ en: p.desc, ur: p.descUr }) || p.desc || "";
   const price = p.price;
   const img = p.img;
 
@@ -21,9 +21,11 @@ export default function ProductCard({ p, showPrice = true }) {
         {img ? (
           <img src={img} alt={name} loading="lazy" decoding="async" onError={handleImgError} />
         ) : (
-          <div className="product-img-placeholder">{t("DXN")}</div>
+          <div className="product-img-placeholder">DXN</div>
         )}
-        <span className="product-cat-badge">{p.cat === "dxn" ? t("DXN Range") : t("Clinic")}</span>
+        <span className="product-cat-badge">
+          {p.cat === "dxn" ? t("products.dxnTitle") : t("products.clinicTitle")}
+        </span>
       </div>
       <div className="product-info">
         <h3 className="product-name">{name}</h3>
